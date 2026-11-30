@@ -122,10 +122,6 @@ body {
   text-align: center;
   border-radius: 20px;
   
-  /* Define a espessura da borda (era 5px no seu código) */
-  /* border: 5px solid transparent;  */
-  
-  /* 1ª camada: cor de fundo do cartão | 2ª camada: degradê da borda */
  background: 
     linear-gradient(#ebde6d, #f06204) padding-box,
     linear-gradient(343deg, rgb(248, 232, 0), rgb(255, 30, 0)) border-box;
@@ -242,7 +238,7 @@ body > header:not(.cabecalho-principal) {
     text-align: center;
     font-size: 26px;
     margin-bottom: 25px;
-    color: #eddd53; /* Amarelo do seu site */
+    color: #eddd53; 
 }
 
 .borda-formulario label {
@@ -253,7 +249,7 @@ body > header:not(.cabecalho-principal) {
     margin-bottom: 6px;
 }
 
-/* Deixa os campos de digitação bem redondinhos (estilo pílula) */
+
 .borda-formulario input {
     width: 100%;
     padding: 12px 18px;
