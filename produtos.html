@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+  @import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+body {
+    background-color: #000000; 
+    color: #ffffff;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.cabecalho-principal {
+    background: linear-gradient(343deg,rgba(245, 73, 0, 1) 0%, rgba(237, 221, 83, 1) 100%); 
+    color: #000000;
+    padding: 15px 20px;
+    border-radius: 8px 8px 0 0;
+}
+
+.topo-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.logo {
+    height: 125px; 
+}
+
+.barra-pesquisa {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 5px 15px;
+    width: 50%;
+    max-width: 400px;
+}
+
+.barra-pesquisa input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 5px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.barra-pesquisa button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.navegacao-principal ul {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    border: 5px solid transparent; 
+}
+
+.navegacao-principal a {
+    text-decoration: none;
+    color: #000000;
+    font-weight: 700;
+    background-color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.navegacao-principal a:hover {
+    background-color: #e0e0e0;
+}
+
+.navegacao-principal .icone-favoritos {
+    background: none;
+    font-size: 20px;
+    padding: 0;
+}
+
+.banner-principal {
+    margin: 20px 0;
+    background-color: #f8d5b8;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+}
+
+.banner-principal img {
+    width: 95%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    height: 350px;
+}
+
+.banner-secundario {
+    width: 100%;
+    margin: 20px 0;
+    background-color: #f8d5b8;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+}
+
+.banner-secundario img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    height: 200px;
+}
+
+.container-produtos {
+    padding: 20px 0;
+}
+
+.grade-produtos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px; 
+}
+
+
+.cartao-produto {
+  padding: 15px;
+  text-align: center;
+  border-radius: 20px;
+  
+  /* Define a espessura da borda (era 5px no seu código) */
+  /* border: 5px solid transparent;  */
+  
+  /* 1ª camada: cor de fundo do cartão | 2ª camada: degradê da borda */
+ background: 
+    linear-gradient(#ebde6d, #f06204) padding-box,
+    linear-gradient(343deg, rgb(248, 232, 0), rgb(255, 30, 0)) border-box;
+    
+    
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+
+.cartao-produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.imagem-produto {
+    background-color: #ffffff; 
+    border-radius: 15px;       
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;             
+    margin-bottom: 12px;
+}
+
+.imagem-produto img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.cartao-produto:hover .imagem-produto img {
+    transform: translateY(-10px) scale(1.05);
+}
+
+.info-produto h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.info-produto .preco {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f0f0f0;
+}
+
+.rodape-principal {
+     background: linear-gradient(343deg,rgba(245, 73, 0, 1) 0%, rgba(237, 221, 83, 1) 100%);  
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 0 0 8px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+}
+
+rodape-principal, p{
+   color: #000000;
+}
+
+
+.icones-sociais {
+    display: flex;
+    gap: 15px;
+}
+
+.icones-sociais a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 24px;
+    transition: transform 0.2s;
+}
+
+.icones-sociais a:hover {
+    transform: scale(1.1); 
+}
+    </style>
+</head>
+<body>
+    
+    <header class="cabecalho-principal">
+        <div class="topo-cabecalho">
+            <img src="img/Street_Waves.png" alt="Logo Street Waves" class="logo">
+            <div class="barra-pesquisa">
+                <input type="text" placeholder="Digite seu produto aqui">
+                <button type="submit"></button>
+            </div>
+        </div>
+        
+        <nav class="navegacao-principal">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="produtos.html">PRODUTO</a></li>
+                <li><a href="quem.somos.html">QUEM SOMOS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="banner-principal">
+        <img src="img/banner1.jpg" width="250px">
+    </section>
+    <section class="banner-secundario">
+        <img src="img/skateDGK.jpg" width="250px">
+    </section>
+
+    <main class="container-produtos">
+        <section class="grade-produtos">
+            
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/shape.webp" alt="Skate | Shape completo HALLOWEEN THEME">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate | Shape completo HALLOWEEN THEME</h3>
+                    <p class="preco">Preço: 210,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/skate-capivara.webp" alt="Skate de capivara para iniciante">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate de capivara para iniciante</h3>
+                    <p class="preco">Preço: 477,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/black.webp" alt="Skate Montado WBlack">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate Montado WBlack</h3>
+                    <p class="preco">Preço: 240,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/produto1.jpg" alt="Skate Bear Anger">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate Bear Anger</h3>
+                    <p class="preco">Preço: 580,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/skate-montado-profissional-misto-11-sortida-241801.jpg" alt="Skate Santa Cruz Montado">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate Santa Cruz Montado</h3>
+                    <p class="preco">Preço: 220,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/globe-skate-montado-goodstock-775-neon-yellow.jpg" alt="Skate Globe Amarelo Neon">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate Globe Amarelo Neon</h3>
+                    <p class="preco">Preço: 440,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/produto2.webp" alt="Skate Meerkat wild">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate Meerkat wild</h3>
+                    <p class="preco">Preço: 120,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/skate_cruiser_hondar_27x8_balance_1721_1_ed2363953a0f45918b505849e5c8ca23.webp" alt="Skate Cruiser Hondar">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate Cruiser Hondar</h3>
+                    <p class="preco">Preço: 210,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/skate_completo_owl_sports_pro_1_semi_pro_667_1_e3814bafe3982adf97658525719048e8.webp" alt="Skate Owl Sports">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate Owl Sports</h3>
+                    <p class="preco">Preço: 512,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/skate_semi_profissional_girl_power_80_1_20250821091346_d85ef114f749.webp" alt="Skate Girl Power">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate Girl Power</h3>
+                    <p class="preco">Preço: 499,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/skate_completo_owl_sports_skater_girl_nature_613_1_64f6f7ddc2ebcb3aab045c37d5314dcd.webp" alt="Skater Girl">
+                </div>
+                <div class="info-produto">
+                    <h3>Skater Girl</h3>
+                    <p class="preco">Preço: 340,90</p>
+                </div>
+            </article>
+
+            <article class="cartao-produto">
+                <div class="imagem-produto">
+                    <img src="img/MLABR1803---Skate-de-Dedo---Pro-Deck---Sortido---Multikids-1.jpg" alt="Skate com acessórios">
+                </div>
+                <div class="info-produto">
+                    <h3>Skate com acessórios</h3>
+                    <p class="preco">Preço: 57,90</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="rodape-principal">
+        <p>NOS ACOMPANHE!</p>
+        <div class="icones-sociais">
+            <a href=""><img src="img/twitter.png" width="30px"></a>
+
+            <a href=""><img src="img/instagram.png" width="30px"></a>
+
+            <a href=""><img src="img/3291695.png" width="30px"></a>
+
+            <a href=""><img src="img/254409.png" width="30px"></a>
+
+        </div>
+        </div>
+    </footer>
+
+</body>
+</html>
