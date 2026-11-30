@@ -172,6 +172,24 @@ body {
     font-weight: 700;
     color: #f0f0f0;
 }
+.botao{
+  background-color: #ffffff;
+  color: #e65100;
+  border: 2px solid #ffcc00;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botao:hover {
+  background-color: #ffcc00;
+  color: #000000;
+}
 
 .sobre-nos {
     max-width: 850px;
